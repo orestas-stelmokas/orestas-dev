@@ -1,4 +1,5 @@
 import Header from "../components/layout/Header";
+import UnderConstructionPage from "./UnderConstructionPage";
 
 const AboutMePage = () => {
   return (
@@ -6,6 +7,7 @@ const AboutMePage = () => {
       <Header />
       <main>
         <h1>About Me</h1>
+        <UnderConstructionPage />
       </main>
     </>
   );
