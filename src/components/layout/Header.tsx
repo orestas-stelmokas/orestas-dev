@@ -1,5 +1,6 @@
 import { Navbar } from "./Navbar.tsx";
 import DarkLightModeSwitch from "./DarkLightModeSwitch.tsx";
+import "../../styles/header.css";
 
 function Header() {
   return (

@@ -4,19 +4,6 @@
   align-items: center;
   justify-content: space-between;
   gap: clamp(3rem, 7vw, 5rem);
-  padding-left: clamp(2rem, 5vw, 6rem);
-  padding-right: clamp(2rem, 5vw, 6rem);
-
-  color: var(--text-primary);
-
-  background-color: var(--bg-primary);
-
-  background-image: radial-gradient(
-    circle at 100% 20%,
-    var(--bg-gradient-circle) 0%,
-    transparent 40%
-  );
-  transition: none !important;
 }
 
 .hero-text-container {

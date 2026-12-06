@@ -4,8 +4,8 @@ export function Navbar() {
   return (
     <ul>
       <NavItem link="/">Home</NavItem>
-      <NavItem link="/">About Me</NavItem>
-      <NavItem link="/">Blog</NavItem>
+      <NavItem link="/about">About Me</NavItem>
+      <NavItem link="/blogs">Blog</NavItem>
       <NavItem
         link="https://github.com/orestas-stelmokas?tab=repositories"
         target="_blank"
