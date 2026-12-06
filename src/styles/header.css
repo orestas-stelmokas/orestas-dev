@@ -10,7 +10,7 @@
   padding-right: clamp(2rem, 5vw, 6rem);
 }
 
-.header ul {
+.header > ul {
   list-style-type: none;
   display: flex;
   justify-content: space-between;
@@ -18,9 +18,10 @@
   gap: 20px;
   height: 100%;
   margin: 0px;
+  padding-inline-start: 0;
 }
 
-.header ul li a {
+.header > ul a {
   color: var(--text-primary);
   font-size: var(--font-size-paragraph);
   text-decoration: none;
@@ -28,10 +29,10 @@
 .header a {
   text-decoration: none;
 }
-.header ul li {
+.header > ul li {
   transition: scale 0.1s ease-in-out;
 }
-.header ul li:hover {
+.header > ul li:hover {
   scale: 1.05;
 }
 .header h2 {
@@ -44,14 +45,14 @@
   display: inline-block;
 }
 
-.header #placeholder {
+.header-theme-switch {
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: end;
 }
 
-.header #container {
+.header-brand {
   height: 100%;
   display: flex;
   align-items: center;
@@ -66,6 +67,7 @@
   cursor: pointer;
   border-radius: 24px;
   border: none;
+  padding: 0;
   position: relative;
 }
 
@@ -74,62 +76,76 @@
   height: 26px;
   border-radius: 100%;
   position: absolute;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   transform: translate(16%, 0%);
   background: var(--bg-primary);
+  color: var(--text-primary);
   transition: 0.5s;
 }
 
-#sun-icon {
-  position: absolute;
-  margin-left: -1px;
-  display: none;
-  color: var(--text-primary);
-}
-
-#moon-icon {
-  position: absolute;
-  display: block;
-  color: var(--text-primary);
-}
-
-#theme-toggle-checkbox {
-  display: none;
-}
-
-#theme-toggle-checkbox:checked ~ label #sun-icon {
-  display: block;
-}
-#theme-toggle-checkbox:checked ~ label #moon-icon {
-  display: none;
-}
-
-#theme-toggle-checkbox:checked ~ label .theme-toggle-btn-inside {
+.theme-toggle-btn[aria-pressed="true"] .theme-toggle-btn-inside {
   transform: translate(100%, 0%);
 }
+
+#hamburger-menu-btn {
+  display: none;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
 @media only screen and (min-width: 0px) {
-  .header ul {
+  .header > ul {
     display: none;
   }
   .header {
     background: var(--bg-secondary);
   }
+
+  #hamburger-menu-btn {
+    display: grid;
+  }
+
+  .header-theme-switch {
+    display: none;
+  }
 }
 
-@media only screen and (min-width: 700px) {
-  .header ul {
+@media only screen and (min-width: 56.25em) {
+  .header > ul {
+    grid-area: 1 / 1;
+    justify-self: start;
     list-style-type: none;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 20px;
     height: 100%;
     margin: 0px;
+    white-space: nowrap;
   }
 
   .header {
     background: var(--bg-primary);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
+  .header-brand {
+    grid-area: 1 / 2;
+  }
+
+  #hamburger-menu-btn {
+    display: none;
+  }
+  .header-theme-switch {
+    display: flex;
+    grid-area: 1 / 3;
+    justify-self: end;
   }
 }
